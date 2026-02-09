@@ -1,0 +1,31 @@
+# Model-specific hyperparameters
+
+transformer:
+  model_name: "bert-base-uncased"
+  # Alternative: "roberta-base"
+  
+  # Fine-tuning options
+  freeze_encoder: false  # Set to true to freeze transformer layers
+  freeze_layers: 0  # Number of bottom layers to freeze (0 = none)
+  
+  # Classification head
+  hidden_dim: 256
+  num_hidden_layers: 2
+  activation: "gelu"
+  
+feature_extraction:
+  # Email header features
+  include_spf: true
+  include_dkim: true
+  include_dmarc: true
+  
+  # URL features
+  extract_urls: true
+  check_suspicious_domains: true
+  
+  # Sender features
+  check_domain_reputation: true
+  check_name_email_mismatch: true
+  
+  # Temporal features
+  include_temporal: false  # Requires timestamp data
